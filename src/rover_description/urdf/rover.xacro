@@ -83,6 +83,7 @@
       <wheel_radius>${radius}</wheel_radius>
       <odom_publish_frequency>1</odom_publish_frequency>
       <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
     </plugin>
   </gazebo>
 </robot>
