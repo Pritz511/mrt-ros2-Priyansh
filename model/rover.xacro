@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover">
+  <xacro:property name="width" value="0.6" />
+  <xacro:property name="height" value="0.4" />
+  <xacro:property name="length" value="0.02" />
+  <xacro:property name="radius" value="0.1" />
+  <material name="neon">
+    <color rgba="0 1 0.729 1"/>
+  </material>
+  <material name="purple">
+    <color rgba="0.455 0 1 1"/>
+  </material>
+  <xacro:macro name="summon_body">
+    <box size = "${width} ${width} ${height}"/>
+  </xacro:macro>
+  <xacro:macro name="summon_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="${radius}" length="${length}" />
+      </geometry>
+      <material name="neon"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${radius}" length="${length}" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="1" ixy="0" iyy="1" iyz="0" izz="1" ixz="0"/>
+    </inertial>  
+  </xacro:macro>  
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <xacro:summon_body />
+      </geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <geometry>
+        <xacro:summon_body />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10"/>
+      <inertia ixx="1" ixy="0" iyy="1" iyz="0" izz="1" ixz="0"/>
+    </inertial>
+  </link>
+  <link name="wheel_1">
+      <xacro:summon_wheel/>    
+  </link>
+  <link name="wheel_2">
+    <xacro:summon_wheel/>
+  </link>
+  <link name="wheel_3">
+    <xacro:summon_wheel/>  
+  </link>
+  <link name="wheel_4">
+    <xacro:summon_wheel/>  
+  </link>
+  <xacro:macro name="wheel_joint" params="num side position">
+    <joint name="wheel_${num}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="wheel_${num}"/>
+      <axis xyz="0 0 1"/>
+      <origin xyz="${side*((width/2)+(length/2))} ${position*((width/2)+(length/2))} ${-height/2}" rpy="0 ${side*(pi/2)} 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel_joint num="1" side="1" position="1"/>
+  <xacro:wheel_joint num="2" side="-1" position="1"/>
+  <xacro:wheel_joint num="3" side="1" position="-1"/>
+  <xacro:wheel_joint num="4" side="-1" position="-1"/>
+  <gazebo>
+    <plugin
+      filename="gz-sim-diff-drive-system"
+      name="gz::sim::systems::DiffDrive">
+      <left_joint>wheel_1_joint</left_joint>
+      <left_joint>wheel_3_joint</left_joint>
+      <right_joint>wheel_2_joint</right_joint>
+      <right_joint>wheel_4_joint</right_joint>
+      <wheel_separation>${length+width}</wheel_separation>
+      <wheel_radius>${radius}</wheel_radius>
+      <odom_publish_frequency>1</odom_publish_frequency>
+      <topic>/cmd_vel</topic>
+    </plugin>
+  </gazebo>
+</robot>
+
