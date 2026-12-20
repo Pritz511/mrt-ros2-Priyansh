@@ -99,7 +99,7 @@ This is closer to what I was expecting.\
 Seeing that the messages sent is less than 3000 is understandable, as the python nodes would need some time to start up. And in case of BEST_EFFORT, the result makes sense, the number of messages received is almost 300 less than the number of messages received + an initial delay. 
 But in case of RELIABLE, it seems like there is that initial delay, and if there is a packet loss (as seen in the previous tests), it is not a lot. But I still can't exactly understand why there is a packet loss in case of RELIABLE too. This
 
-The last case, `BEST_EFFORT` publisher and `RELIABLE` subscriber, does not permit the communication of any messages between them. This error was being shown upon starting the launch file, ![incompatible](./media/Incompatible.png). In ROS2 documentation, this combination is listed as invalid. ![invalid](./media/Compatibility.png).
+The last case, `BEST_EFFORT` publisher and `RELIABLE` subscriber, does not permit the communication of any messages between them. This error was being shown upon starting the launch file, ![incompatible](./media/Incompatible.png). In ROS2 documentation, this combination is listed as invalid. ![invalid](./media/Compatibilities.png).
 
 ### C4
 
