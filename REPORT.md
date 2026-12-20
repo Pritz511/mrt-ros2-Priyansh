@@ -30,7 +30,7 @@ Link to the driving video
 ![rqtgraph2_task2](./media/rosgraph_task2.png)
 We can also notice the direction of data. `/cmd_vel` publishes to `ros_gz_bridge`, same for `/clock` and `/odom`. But, the direction of data for input data from keys is `ROS_TO_GZ`, so `ros_gz_bridge` should also publish to `/cmd_vel`. I think this is not shown as there are two `/cmd_vel` topics, one for ROS and one for gazebo, and the one shown in rqtgraph2 is the one belonging to ROS, which logically is publishing to `ros_gz_bridge`
 
-![topic_list](./media/rosgraph_task2.topic_list.png)
+![topic_list](./media/topic_list.png)
 `/clock`, `/odom` and `/cmd_vel` exist on both sides, as these are the topics I bridged using `ros_gz_bridge`. I could've named them differently for ros and Gazebo, and there names would've been different in that case.
 
 ## Task 3
@@ -99,7 +99,7 @@ This is closer to what I was expecting.\
 Seeing that the messages sent is less than 3000 is understandable, as the python nodes would need some time to start up. And in case of BEST_EFFORT, the result makes sense, the number of messages received is almost 300 less than the number of messages received + an initial delay. 
 But in case of RELIABLE, it seems like there is that initial delay, and if there is a packet loss (as seen in the previous tests), it is not a lot. But I still can't exactly understand why there is a packet loss in case of RELIABLE too. This
 
-The last case, `BEST_EFFORT` publisher and `RELIABLE` subscriber, does not permit the communication of any messages between them. This error was being shown upon starting the launch file, ![incompatible](./media/incompatible.png). In ROS2 documentation, this combination is listed as invalid. ![invalid](./media/compatibility.png).
+The last case, `BEST_EFFORT` publisher and `RELIABLE` subscriber, does not permit the communication of any messages between them. This error was being shown upon starting the launch file, ![incompatible](./media/Incompatible.png). In ROS2 documentation, this combination is listed as invalid. ![invalid](./media/Compatibility.png).
 
 ### C4
 
