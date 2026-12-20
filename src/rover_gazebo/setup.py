@@ -14,6 +14,7 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share',package_name,'launch'),glob('launch/*.py')),
         (os.path.join('share',package_name,'world'),glob('world/*.sdf')),
+	(os.path.join('share',package_name,'config'),glob('config/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -28,6 +29,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+        'waypoint_driver = rover_gazebo.waypoint_driver:main',
         ],
     },
 )
