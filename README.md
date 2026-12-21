@@ -2,8 +2,9 @@
 
 ## Task 1
 ### build
-In the cloned folder, run these commands
+In the desired folder, run these commands
 ```
+git clone https://github.com/Pritz511/mrt-ros2-Priyansh.git
 colcon build --symlink-install
 source install/setup.bash
 ```
