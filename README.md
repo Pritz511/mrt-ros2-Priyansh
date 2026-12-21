@@ -19,7 +19,7 @@ Open the terminals for each command listed below and make sure to source in each
 ros2 service call /set_mode rover_interfaces/srv/SetMode "{mode: 'AUTO'}"
 ros2 param set /battery_node drain_rate 5.0 
 ```
-(In my node, the rover starts at MANUAL mode)\
+
 (Use a float value for drain_rate, for example 5.0)
 
 
